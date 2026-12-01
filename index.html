@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>냥냥 북카페</title>
+  <meta name="description" content="고양이 사장님이 골라 둔 책을 제목, 작가, 분류로 검색하고, 새 책을 들이고, 찜해 두는 냥냥 북카페입니다.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <!-- 폰트 CSS는 첫 화면을 막지 않게 불러온다: print용으로 받은 뒤 도착하면 전체에 적용 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet"></noscript>
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- 상단 네비게이션 -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary mb-3">
+    <div class="container-fluid">
+      <a id="brand-link" class="navbar-brand" href="#"><img src="images/logo.webp" alt="" width="37" height="36" class="me-1">냥냥 북카페</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-nav" aria-controls="navbar-nav" aria-expanded="false" aria-label="메뉴 열기">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-nav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <button id="home-nav" class="nav-link active" >책장</button>
+          </li>
+          <li class="nav-item">
+            <button id="create-nav" class="nav-link" >책 들이기</button>
+          </li>
+          <li class="nav-item">
+            <button id="favorites-nav" class="nav-link" >내 찜 서랍</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <!-- Home 탭 -->
+  <div id="home-container" class="container mb-3">
+    <!-- 모달 버튼 예시 -->
+    <!-- <div class="my-2">
+      <button class="class btn btn-light" data-bs-toggle="modal" data-bs-target="#book-details-modal">Modal Test</button>
+    </div> -->
+
+    <!-- 고양이 카페 방: 벽, 나무 바닥, 소품, 자는 고양이들, 돌아다니는 고양이들 -->
+    <section class="hero mb-4" aria-label="냥냥 북카페 내부">
+      <div class="hero-window" aria-hidden="true"></div>
+      <img src="images/props/frame.webp" width="195" height="240" alt="" class="wall wall-frame" style="left:29%; top:34px; height:88px">
+      <img src="images/props/shelf.webp" width="320" height="202" alt="책과 커피와 화분이 놓인 선반" class="wall" style="left:66%; top:52px; height:96px">
+      <img src="images/props/lamp.webp" width="185" height="240" alt="" class="wall wall-lamp" style="left:78%; top:-6px; height:110px">
+      <div class="hero-text">
+        <p class="hero-title mb-1">냥냥 북카페</p>
+        <p class="mb-0">고양이 사장님이 골라 둔 책들, 천천히 둘러보고 가냥 🐾</p>
+        <p class="hero-notice mb-0">💤 쉿! 자는 아이들은 쓰담지 마세요</p>
+        <p class="hero-hint mb-0">🧶 장난감을 바닥으로 끌어다 놓아 주면 고양이가 놀러 와요</p>
+      </div>
+      <div class="prop-wrap" data-prop="tower" style="aspect-ratio:425/520">
+        <img src="images/props/tower.webp" width="360" height="440" alt="캣타워" fetchpriority="high">
+      </div>
+      <div class="prop-wrap" data-prop="box" style="aspect-ratio:520/358">
+        <img src="images/props/box.webp" width="340" height="234" alt="상자">
+      </div>
+      <img src="images/props/yarn.webp" width="160" height="99" data-say="털실이다냥!" alt="털실" class="prop toy" style="left:34%; height:40px">
+      <img src="images/props/mouse.webp" width="160" height="88" data-say="쥐돌이다냥!" alt="쥐돌이 장난감" class="prop toy" style="left:44%; height:36px">
+      <img src="images/props/fish.webp" width="160" height="100" data-say="물고기 사냥!" alt="물고기 장난감" class="prop toy" style="left:54%; height:40px">
+      <img src="images/props/wand.webp" width="160" height="75" data-say="깃털이다냥!" alt="깃털 낚싯대" class="prop toy" style="left:62%; height:34px">
+      <div class="prop-wrap" data-prop="basket" style="aspect-ratio:520/353">
+        <img src="images/props/basket.webp" width="340" height="231" alt="바구니">
+      </div>
+      <div class="prop-wrap" data-prop="post" style="aspect-ratio:393/520">
+        <img src="images/props/post.webp" width="302" height="400" alt="스크래처">
+      </div>
+      <!-- 깨어 있는 고양이들이 걷는 앞쪽 바닥 -->
+      <div class="hero-floor"></div>
+    </section>
+
+    <!-- 오늘의 냥이들: 제목을 누르면 접고 펼 수 있다 (기본: 펼침). 카드는 script.js에서 만든다. -->
+    <details class="roster mb-4" open>
+      <summary><h2>오늘의 냥이들</h2></summary>
+      <div id="roster-row" class="roster-row"></div>
+      <p id="roster-desc" class="roster-desc" aria-live="polite"></p>
+    </details>
+
+    <!-- 냥이 도감: 고양이 품종 소개 (기본: 접힘) -->
+    <details class="roster mb-4">
+      <summary><h2>냥이 도감</h2></summary>
+      <div id="breed-row" class="roster-row"></div>
+      <p id="breed-desc" class="roster-desc" aria-live="polite"></p>
+    </details>
+
+    <!-- 검색창 영역 -->
+    <h2>Search</h2>
+    <form id="search-form" class="panel mb-4">
+      <div class="mb-2">
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="search-type" id="search-type-title" value="title" checked>
+          <label class="form-check-label" for="search-type-title">제목</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="search-type" id="search-type-author" value="author">
+          <label class="form-check-label" for="search-type-author">작가</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="search-type" id="search-type-category" value="category">
+          <label class="form-check-label" for="search-type-category">분류</label>
+        </div>
+      </div>
+      <div class="input-group">
+        <input type="text" id="search-input" class="form-control" placeholder="검색어를 입력하세요">
+        <button type="submit" class="btn btn-primary">찾아보냥</button>
+        <button type="button" id="search-reset" class="btn btn-outline-secondary">처음으로</button>
+      </div>
+    </form>
+    <hr>
+
+    <!-- 도서 목록 -->
+    <h2 class="mb-3">List</h2>
+    <div id="book-list-row" class="row g-3 mb-2"></div>
+    <nav id="paging-nav" class="d-flex justify-content-center">
+      <ul class="pagination"></ul>
+    </nav>
+  </div>  
+  <!-- 도서 데이터 입력 탭 -->
+  <div id="create-container" class="container mb-3 d-none">
+    <div class="row"><div class="col-8"><h1 class="w-75 mx-auto">Create</h1></div></div>
+    <div class="row">
+      <div class="col-8">
+        <form id="create-form" class="w-75 mx-auto">
+          <div class="mb-3">
+            <label for="title-input" class="form-label">제목</label>
+            <input type="text" id="title-input" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label for="author-input" class="form-label">작가</label>
+            <input type="text" id="author-input" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label for="img-input" class="form-label">이미지 URL</label>
+            <input type="text" id="img-input" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label for="desc-input" class="form-label">소개</label>
+            <textarea id="desc-input" class="form-control" cols="30" rows="6"></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="category-input" class="form-label">분류</label>
+            <input type="text" id="category-input" class="form-control">
+          </div>
+          <div class="mb-3">
+            <input type="submit" value="추가" class="btn btn-primary">
+          </div>
+        </form>
+      </div>
+      <div class="col-4">
+        <img src="images/cat-peek.webp" width="600" height="584" alt="빼꼼 내다보는 아기 고양이" class="img-fluid mb-3" loading="lazy">
+        <ul id="create-book-errors"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 즐겨찾기 탭 -->
+  <div id="favorites-container" class="container mb-3 d-none">
+    <h2 class="mb-3">Favorites</h2>
+    <div id="favorites-list-row" class="row g-3 mb-2"></div>
+  </div>
+
+  </main>
+
+  <!-- 푸터: 한 줄만 두고, 자세한 출처는 "출처" 링크로 모달에 모아 둔다 -->
+  <footer class="site-footer container text-center">
+    <p class="mb-0">
+      🐾 냥냥 북카페 · SSAFY 16기 관통 프로젝트 ·
+      <button type="button" class="btn btn-link p-0 align-baseline" data-bs-toggle="modal" data-bs-target="#credits-modal">출처</button>
+    </p>
+  </footer>
+
+  <!-- 출처 모달: data-bs-toggle로 열기 때문에 자바스크립트가 필요 없다. tabindex="-1"은 Esc로 닫기 위해 필요하다. -->
+  <div id="credits-modal" class="modal fade" tabindex="-1" aria-labelledby="credits-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="credits-title" class="modal-title">출처와 안내</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="credits-list">
+            <li><strong>고양이 그림</strong>: 고양이, 소품, 방 그림은 모두 AI 이미지 생성 도구로 만들었습니다.</li>
+            <li><strong>도서 표지</strong>: 알라딘(image.aladin.co.kr)의 이미지를 불러와서 보여줍니다. 표지의 저작권은 각 출판사와 알라딘에 있습니다.</li>
+            <li><strong>도서 정보</strong>: 교육 과정에서 제공한 데이터를 사용했습니다.</li>
+            <li><strong>폰트</strong>: 배달의민족 주아(Jua), Google Fonts</li>
+            <li><strong>화면 구성</strong>: Bootstrap 5.3</li>
+          </ul>
+          <p class="mb-0 text-muted small">교육 과정에서 만든 학습용 프로젝트이며 상업적 목적이 없습니다.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 도전과제 도서 상세정보 모달 -->
+  <div id="book-details-modal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div id="modal-title" class="modal-header">도서 제목과 작가 정보를 입력하세요</div>
+        <div class="modal-body">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col">
+                <div class="d-flex justify-content-center align-items-center">
+                  <img id="modal-img" loading="lazy" src="https://image.aladin.co.kr/product/4086/97/cover500/8936434128_2.jpg" alt="" class="img-fluid object-fit-contain" style="height: 60vh;">
+                </div>
+              </div>
+              <div class="col">
+                <p id="modal-desc" class="overflow-y-auto" style="max-height: 60vh;">
+                  이탈리아 말라파르테 문학상 수상작. 한강의 여섯번째 장편소설. '상처의 구조에 대한 투시와 천착의 서사'를 통해 한강만이 풀어낼 수 있는 방식으로 1980년 5월을 새롭게 조명한다. 한강은 무고한 영혼들의 말을 대신 전하는 듯한 진심 어린 문장들로 어느덧 그 시절을 잊고 무심하게 5.18 이후를 살고 있는 우리에게 묵직한 질문을 던지고, 여전히 5.18의 트라우마를 안고 힘겹게 살아가는 사람들을 위무한다. 광주민주화운동 당시 계엄군에 맞서 싸우던 중학생 동호를 비롯한 주변 인물들과 그후 남겨진 사람들의 고통받는 내면을 생생하게 그려내고, 당시의 처절한 장면들을 핍진하게 묘사하며 지금 우리가 붙들어야 할 역사적 기억이 무엇인지를 절실하게 환기하고 있다.  5.18 당시 중학교 3학년이던 소년 동호는 친구 정대의 죽음을 목격한 것을 계기로 도청 상무관에서 시신들을 관리하는 일을 돕게 된다. 매일같이 합동분향소가 있는 상무관으로 들어오는 시신들을 수습하면서 열다섯 어린 소년은 '어린 새' 한 마리가 빠져나간 것 같은 주검들의 말 없는 혼을 위로하기 위해 초를 밝히고, '시취를 뿜어내는 것으로 또다른 시위를 하는 것 같은' 시신들 사이에서 친구 정대의 처참한 죽음을 떠올리며 괴로워한다.  정대는 동호와 함께 시위대의 행진 도중 계엄군이 쏜 총에 맞아 쓰러져 죽게 되고, 중학교를 마치기 전에 공장에 들어와 자신의 꿈을 미루고 동생을 뒷바라지하던 정대의 누나 정미 역시 그 봄에 행방불명되면서 남매는 비극을 맞는다. 소설은 동호와 함께 상무관에서 일하던 형과 누나들이 겪은 5.18 전후의 삶의 모습을 통해 대한민국 근현대사의 비극적인 단면들을 드러내 보이고 있다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="categories.js"></script>
+  <script src="authors.js"></script>
+  <script src="books.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

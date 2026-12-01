@@ -1,0 +1,15 @@
+deploy_netlify:
+  stage: deploy
+  image: node:22
+  tags:
+    - netlify-deploy
+  resource_group: netlify-production
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "master"'
+  script:
+    - test -n "$NETLIFY_AUTH_TOKEN"
+    - test -n "$NETLIFY_SITE_ID"
+    - mkdir -p public
+    - cp index.html style.css script.js authors.js books.js categories.js stack-of-books.png public/
+    - cp -R images public/
+    - npx --yes netlify-cli deploy --prod --no-build --dir=public --site="$NETLIFY_SITE_ID"
